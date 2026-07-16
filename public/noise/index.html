@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Film Grain — ImageTools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Impact&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="app-nav" id="appNav"></nav>
+    <header class="header">
+      <div class="logo"><span class="logo-icon">⁘</span><h1>Film Grain</h1></div>
+      <p class="tagline">Add film grain noise</p>
+    </header>
+    <main class="workspace">
+      <aside class="sidebar">
+        <section class="panel"><h2>Image</h2>
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept="image/*" hidden>
+            <div class="dropzone-content">
+              <span class="dropzone-icon">+</span>
+              <p>Drop an image or <button type="button" class="link-btn" id="browseBtn">browse</button></p>
+            </div>
+          </div>
+          <div class="image-thumb" id="imageThumb" hidden>
+            <img id="thumbImg" alt="">
+            <button type="button" class="image-item-remove" id="removeImageBtn" aria-label="Remove">×</button>
+          </div></section>
+        <section class="panel"><h2>Grain</h2>
+      <div class="control-row"><label>Amount</label><input type="range" id="amount" min="0" max="100" value="25"></div>
+      <div class="control-row"><label>Size</label><input type="range" id="size" min="1" max="5" value="1"></div></section>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="clearBtn" disabled>Clear</button>
+          <button type="button" class="btn btn-primary" id="downloadBtn" disabled>Download</button>
+        </div>
+      </aside>
+      <section class="preview-area">
+        <div class="preview-header"><h2>Preview</h2><span class="preview-meta" id="previewMeta">Upload an image to begin</span></div>
+        <div class="preview-frame"><div class="preview-empty" id="previewEmpty"><span class="preview-empty-icon">⁘</span><p>Preview will appear here</p></div><canvas id="canvas" hidden></canvas><div id="tileDownloads" class="tile-downloads" hidden></div></div>
+      </section>
+    </main>
+  </div>
+  <script src="/shared/tools.js"></script>
+  <script src="/shared/utils.js"></script>
+  <script src="/shared/effects.js"></script>
+  <script src="/shared/single.js"></script>
+  <script src="/shared/nav.js"></script>
+  <script>initNav('noise');</script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Overlay — ImageTools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@400;700&family=Oswald:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="app-nav" id="appNav"></nav>
+
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">T</span>
+        <h1>Text Overlay</h1>
+      </div>
+      <p class="tagline">Add styled text to any image</p>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>Image</h2>
+          <div class="dropzone dropzone-single" id="dropzone">
+            <input type="file" id="fileInput" accept="image/*" hidden>
+            <div class="dropzone-content">
+              <span class="dropzone-icon">+</span>
+              <p>Drop an image or <button type="button" class="link-btn" id="browseBtn">browse</button></p>
+              <span class="dropzone-hint">PNG, JPG, WebP, GIF</span>
+            </div>
+          </div>
+          <div class="image-thumb" id="imageThumb" hidden>
+            <img id="thumbImg" alt="">
+            <button type="button" class="image-item-remove" id="removeImageBtn" aria-label="Remove">×</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Text</h2>
+          <div class="control-row">
+            <label for="textContent">Content</label>
+            <textarea id="textContent" rows="3" placeholder="Enter your text…">Your text here</textarea>
+          </div>
+          <div class="control-row">
+            <label for="fontFamily">Font</label>
+            <select id="fontFamily">
+              <option value="DM Sans">DM Sans</option>
+              <option value="Instrument Serif">Instrument Serif</option>
+              <option value="Bebas Neue">Bebas Neue</option>
+              <option value="Playfair Display">Playfair Display</option>
+              <option value="Roboto Mono">Roboto Mono</option>
+              <option value="Oswald">Oswald</option>
+              <option value="Pacifico">Pacifico</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Impact">Impact</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label for="fontSize">Size <span class="unit" id="fontSizeValue">48px</span></label>
+            <input type="range" id="fontSize" min="12" max="200" value="48">
+          </div>
+          <div class="control-row control-row-inline">
+            <label class="checkbox-label">
+              <input type="checkbox" id="bold">
+              Bold
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="italic">
+              Italic
+            </label>
+          </div>
+          <div class="control-row">
+            <label for="textColor">Color</label>
+            <input type="color" id="textColor" value="#ffffff">
+          </div>
+          <div class="control-row">
+            <label for="textAlign">Alignment</label>
+            <select id="textAlign">
+              <option value="left">Left</option>
+              <option value="center" selected>Center</option>
+              <option value="right">Right</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Position</h2>
+          <div class="position-grid" id="positionGrid">
+            <button type="button" class="pos-btn" data-x="10" data-y="10" title="Top left">↖</button>
+            <button type="button" class="pos-btn" data-x="50" data-y="10" title="Top center">↑</button>
+            <button type="button" class="pos-btn" data-x="90" data-y="10" title="Top right">↗</button>
+            <button type="button" class="pos-btn" data-x="10" data-y="50" title="Middle left">←</button>
+            <button type="button" class="pos-btn active" data-x="50" data-y="50" title="Center">●</button>
+            <button type="button" class="pos-btn" data-x="90" data-y="50" title="Middle right">→</button>
+            <button type="button" class="pos-btn" data-x="10" data-y="90" title="Bottom left">↙</button>
+            <button type="button" class="pos-btn" data-x="50" data-y="90" title="Bottom center">↓</button>
+            <button type="button" class="pos-btn" data-x="90" data-y="90" title="Bottom right">↘</button>
+          </div>
+          <div class="control-row">
+            <label for="posX">Horizontal <span class="unit" id="posXValue">50%</span></label>
+            <input type="range" id="posX" min="0" max="100" value="50">
+          </div>
+          <div class="control-row">
+            <label for="posY">Vertical <span class="unit" id="posYValue">50%</span></label>
+            <input type="range" id="posY" min="0" max="100" value="50">
+          </div>
+          <div class="control-row">
+            <label for="maxWidth">Max width <span class="unit" id="maxWidthValue">80%</span></label>
+            <input type="range" id="maxWidth" min="20" max="100" value="80">
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Effects</h2>
+          <div class="control-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="shadowEnabled" checked>
+              Text shadow
+            </label>
+          </div>
+          <div class="control-row">
+            <label for="shadowBlur">Shadow blur <span class="unit" id="shadowBlurValue">8px</span></label>
+            <input type="range" id="shadowBlur" min="0" max="30" value="8">
+          </div>
+          <div class="control-row">
+            <label for="shadowColor">Shadow color</label>
+            <input type="color" id="shadowColor" value="#000000">
+          </div>
+          <div class="control-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="bgEnabled">
+              Background box
+            </label>
+          </div>
+          <div class="control-row">
+            <label for="bgColor">Box color</label>
+            <input type="color" id="bgColor" value="#000000">
+          </div>
+          <div class="control-row">
+            <label for="bgOpacity">Box opacity <span class="unit" id="bgOpacityValue">60%</span></label>
+            <input type="range" id="bgOpacity" min="0" max="100" value="60">
+          </div>
+          <div class="control-row">
+            <label for="bgPadding">Box padding <span class="unit" id="bgPaddingValue">16px</span></label>
+            <input type="range" id="bgPadding" min="0" max="60" value="16">
+          </div>
+        </section>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="clearBtn" disabled>Clear</button>
+          <button type="button" class="btn btn-primary" id="downloadBtn" disabled>Download PNG</button>
+        </div>
+      </aside>
+
+      <section class="preview-area">
+        <div class="preview-header">
+          <h2>Preview</h2>
+          <span class="preview-meta" id="previewMeta">Upload an image to begin</span>
+        </div>
+        <div class="preview-frame" id="previewFrame">
+          <div class="preview-empty" id="previewEmpty">
+            <span class="preview-empty-icon">T</span>
+            <p>Your image with text will appear here</p>
+          </div>
+          <canvas id="canvas" hidden></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/shared/tools.js"></script>
+  <script src="/shared/nav.js"></script>
+  <script>initNav('text');</script>
+  <script src="app.js"></script>
+</body>
+</html>

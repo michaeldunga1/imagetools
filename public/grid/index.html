@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid Maker — ImageTools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="app-nav" id="appNav"></nav>
+
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">⊞</span>
+        <h1>Grid Maker</h1>
+      </div>
+      <p class="tagline">Arrange images into beautiful grids</p>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>Images</h2>
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept="image/*" multiple hidden>
+            <div class="dropzone-content">
+              <span class="dropzone-icon">+</span>
+              <p>Drop images here or <button type="button" class="link-btn" id="browseBtn">browse</button></p>
+              <span class="dropzone-hint">PNG, JPG, WebP, GIF</span>
+            </div>
+          </div>
+          <div class="image-list" id="imageList"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Grid</h2>
+          <div class="control-row">
+            <label for="columns">Columns</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" data-target="columns" data-delta="-1">−</button>
+              <input type="number" id="columns" value="3" min="1" max="20">
+              <button type="button" class="stepper-btn" data-target="columns" data-delta="1">+</button>
+            </div>
+          </div>
+          <div class="control-row">
+            <label for="rows">Rows</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" data-target="rows" data-delta="-1">−</button>
+              <input type="number" id="rows" value="3" min="1" max="20">
+              <button type="button" class="stepper-btn" data-target="rows" data-delta="1">+</button>
+            </div>
+          </div>
+          <div class="control-row">
+            <label for="gap">Gap <span class="unit" id="gapValue">8px</span></label>
+            <input type="range" id="gap" min="0" max="60" value="8">
+          </div>
+          <div class="control-row">
+            <label for="padding">Padding <span class="unit" id="paddingValue">24px</span></label>
+            <input type="range" id="padding" min="0" max="120" value="24">
+          </div>
+          <div class="control-row">
+            <label for="borderRadius">Corner radius <span class="unit" id="radiusValue">0px</span></label>
+            <input type="range" id="borderRadius" min="0" max="60" value="0">
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Output</h2>
+          <div class="control-row">
+            <label for="outputWidth">Width <span class="unit" id="widthValue">1200px</span></label>
+            <input type="range" id="outputWidth" min="400" max="4000" step="100" value="1200">
+          </div>
+          <div class="control-row">
+            <label for="fitMode">Image fit</label>
+            <select id="fitMode">
+              <option value="cover">Cover (crop to fill)</option>
+              <option value="contain">Contain (fit inside)</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label for="bgColor">Background</label>
+            <input type="color" id="bgColor" value="#ffffff">
+          </div>
+        </section>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="clearBtn" disabled>Clear all</button>
+          <button type="button" class="btn btn-primary" id="downloadBtn" disabled>Download PNG</button>
+        </div>
+      </aside>
+
+      <section class="preview-area">
+        <div class="preview-header">
+          <h2>Preview</h2>
+          <span class="preview-meta" id="previewMeta">Add images to begin</span>
+        </div>
+        <div class="preview-frame" id="previewFrame">
+          <div class="preview-empty" id="previewEmpty">
+            <span class="preview-empty-icon">⊞</span>
+            <p>Your grid preview will appear here</p>
+          </div>
+          <canvas id="canvas" hidden></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/shared/tools.js"></script>
+  <script src="/shared/nav.js"></script>
+  <script>initNav('grid');</script>
+  <script src="app.js"></script>
+</body>
+</html>
